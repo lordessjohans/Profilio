@@ -1,0 +1,6 @@
+{
+  "name": "Profilio",
+  "description": "Professional online portfolio and CV creator with community reviews and ratings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["Firebase", "AI Assistance"]
+}

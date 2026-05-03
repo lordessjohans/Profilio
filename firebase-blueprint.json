@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User profile and CV data",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "publicId": { "type": "string", "description": "Unique slug for profile URL" },
+        "customDomain": { "type": "string", "description": "User's mapped custom domain" },
+        "isPublic": { "type": "boolean" },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "darkMode": { "type": "boolean" },
+            "theme": { "type": "string" }
+          }
+        },
+        "cv": {
+          "type": "object",
+          "properties": {
+            "experiences": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "companyName": { "type": "string" },
+                  "employerId": { "type": "string" },
+                  "title": { "type": "string" },
+                  "period": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            },
+            "education": { "type": "array", "items": { "type": "object", "properties": { "school": { "type": "string" }, "degree": { "type": "string" }, "year": { "type": "string" } } } },
+            "projects": { 
+              "type": "array", 
+              "items": { 
+                "type": "object", 
+                "properties": { 
+                  "title": { "type": "string" }, 
+                  "description": { "type": "string" }, 
+                  "link": { "type": "string" } 
+                } 
+              } 
+            },
+            "certifications": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "issuer": { "type": "string" },
+                  "year": { "type": "string" }
+                }
+              }
+            },
+            "skills": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      },
+      "required": ["displayName", "publicId"]
+    },
+    "Employer": {
+      "title": "Employer",
+      "description": "Company information",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "website": { "type": "string" },
+        "description": { "type": "string" },
+        "logoUrl": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Rating and feedback for employer or employee",
+      "type": "object",
+      "properties": {
+        "reviewerId": { "type": "string" },
+        "reviewerName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "targetType": { "type": "string", "enum": ["employer", "user"] },
+        "targetId": { "type": "string" }
+      },
+      "required": ["reviewerId", "rating", "comment", "targetType", "targetId"]
+    },
+    "Interaction": {
+      "title": "Profile Interaction",
+      "description": "Comments left on user profiles",
+      "type": "object",
+      "properties": {
+        "profileId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["profileId", "authorId", "text"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Root collection for user profiles"
+    },
+    "/employers/{employerId}": {
+      "schema": "Employer",
+      "description": "Directory of companies"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Aggregate collection for all reviews"
+    },
+    "/interactions/{interactionId}": {
+      "schema": "Interaction",
+      "description": "Profile comments and references"
+    }
+  }
+}
